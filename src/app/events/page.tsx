@@ -3,10 +3,12 @@ import { useState, useEffect } from "react";
 import { getEvents } from "@/events";
 import { Event } from "@/events";
 import { Events } from "@/events";
+import { useRouter } from "next/navigation";
 
 export default function EventContainer() {
   const [events, setEvents] = useState<Events | null>(null);
   const [error, setError] = useState<Error | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     async function fetchPosts() {
@@ -35,18 +37,19 @@ export default function EventContainer() {
           key={event.id}
         >
           <figure>
-            <img
-              src={
-                event.image_url
-              }
-              alt="Image"
-              className="pt-5 px-5"
-            />
+            <img src={event.image_url} alt="Image" className="pt-5 px-5" />
           </figure>
           <div className="card-body">
             <h2 className="card-title">{event.title}</h2>
             <p>Location: {event.location}</p>
           </div>
+          <button
+            className="btn btn-primary max-w-24 self-center mb-6"
+            type="button"
+            onClick={() => router.push(`/events/${event.id}`)}
+          >
+            Event
+          </button>
         </div>
       ))}
     </div>
